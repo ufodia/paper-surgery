@@ -9,7 +9,7 @@
 
 # Paper Surgery
 
-**[Open the live app ↗](https://paper-surgery.vercel.app/)** · [Deployment guide](docs/DEPLOYMENT.md)
+**[Open the live app ↗](https://paper-surgery.vercel.app/)** · [Türkçe ↗](https://paper-surgery.vercel.app/tr/) · [Deployment guide](docs/DEPLOYMENT.md)
 
 **A clearer document. A better answer.**
 

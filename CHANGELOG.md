@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add a Turkish page at `/tr/` with the same features and its own search metadata.
+- Link the app back to the Selimoglu studio and keep one support link, in the footer.
 - Handle local file-read errors without an uncaught browser exception, and keep document controls usable for a retry.
 - Reject oversized PDFs before reading their bytes and serialize document reads from the start of loading.
 - Add a browser regression for failed reads followed by a successful sample load.

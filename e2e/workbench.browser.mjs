@@ -79,3 +79,21 @@ test('keyboard file input focus is visible on the full-size upload label',async(
   const indicator=await page.locator('label[for="pdf-input"]').evaluate(e=>({width:e.getBoundingClientRect().width,outline:getComputedStyle(e).outlineStyle,thickness:parseFloat(getComputedStyle(e).outlineWidth)}));
   expect(indicator.width).toBeGreaterThan(80);expect(indicator.outline).toBe('solid');expect(indicator.thickness).toBeGreaterThanOrEqual(2);
 });
+
+test('the Turkish page repairs the same sample in Turkish',async({page})=>{
+  const errors=[];page.on('pageerror',error=>errors.push(error.message));
+  await page.goto('/');await page.getByRole('link',{name:'Türkçe'}).click();
+  await expect(page).toHaveURL(/\/tr\/$/);await expect(page.locator('html')).toHaveAttribute('lang','tr');
+  await page.getByRole('button',{name:'Örneği deneyin'}).click();
+  await expect(page.locator('#status')).toHaveText('1 sayfa · 26 metin bloğu · İncelemenize hazır.');
+  await expect(page.locator('.block')).toHaveCount(26);
+  await page.getByRole('button',{name:'1. bloğu aşağı taşı',exact:true}).click();
+  await expect(page.locator('#move-status')).toHaveText('Blok, 1. sayfadaki 26 blok arasında 2. sıraya taşındı.');
+  await page.locator('#patch-input').setInputFiles({name:'broken.json',mimeType:'application/json',buffer:Buffer.from('{')});
+  await expect(page.locator('#status')).toHaveText('Onarım dosyası okunamadı.');
+  await page.locator('#pdf-input').setInputFiles({name:'broken.pdf',mimeType:'application/pdf',buffer:Buffer.from('not a pdf')});
+  await expect(page.locator('#status')).toHaveText('Bu PDF okunamadı.');
+  await page.setViewportSize({width:320,height:800});
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1)).toBe(false);
+  expect(errors).toEqual([]);
+});

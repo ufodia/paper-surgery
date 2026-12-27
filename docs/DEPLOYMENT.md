@@ -33,8 +33,8 @@ Use Vercel's existing account/team and review the resulting production domain. N
 
 The authorized `postbuild` hook runs `npm run prepare:hosting` automatically after Vite. The helper reads system environment variables at Node build time, so no browser-side `VITE_` prefix or secret is necessary. Vercel must expose its system environment variables.
 
-- A production build requires `VERCEL_ENV=production` and a valid `VERCEL_PROJECT_PRODUCTION_URL` hostname. It writes a canonical URL and `og:url` to the built HTML, a same-origin `robots.txt`, and a one-URL root sitemap.
-- The sitemap contains only the canonical production home page. It deliberately omits `<lastmod>` because build time is not evidence of a content modification date.
+- A production build requires `VERCEL_ENV=production` and a valid `VERCEL_PROJECT_PRODUCTION_URL` hostname. It writes a canonical URL and `og:url` to the built HTML, a same-origin `robots.txt`, and a sitemap with the English page at `/` and the Turkish page at `/tr/`.
+- The sitemap contains only these two canonical pages, which name each other as language alternatives. It deliberately omits `<lastmod>` because build time is not evidence of a content modification date.
 - Local and preview builds receive `noindex,nofollow`, a generated robots exclusion, and no production sitemap or canonical. The production-domain variable is present in Vercel previews too; the script therefore also checks `VERCEL_ENV`.
 - Explicit source robots meta directives and custom robots files are preserved. Custom policies suppress automatic sitemap generation and require a deliberate indexing review. Existing custom canonical/sitemap declarations cause a clear build error rather than silent replacement.
 - The script writes only `dist/`; it never modifies source HTML, reads credentials, or inserts a Google verification token.
