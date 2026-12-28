@@ -7,6 +7,9 @@
 - Handle local file-read errors without an uncaught browser exception, and keep document controls usable for a retry.
 - Reject oversized PDFs before reading their bytes and serialize document reads from the start of loading.
 - Add a browser regression for failed reads followed by a successful sample load.
+- Give search engines and link previews an accurate title, description and share image, describe the tool in structured data, and link the page to its guide on selimoglu.org.
+- Show what the tool takes, gives back and leaves to you below the app. The text is in the page itself, so it can be read without JavaScript.
+- Send visitors from the old vercel.app address to the selimoglu.org one.
 
 ## 0.1.0 — 2026-11-13
 
